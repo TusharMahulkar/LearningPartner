@@ -4,13 +4,13 @@ using eShopWebApplication.Filters;
 using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace eShopWebApplication.Controllers
 {
     [Route("api/[controller]")]
-
     [ApiController]
-    [ServiceFilter(typeof(ErrorHandlingFilter))]
+   // [ServiceFilter(typeof(ErrorHandlingFilter))]
     [ServiceFilter(typeof(CustomActionFilter))]
     public class CustomerController : ControllerBase
     {
@@ -24,6 +24,7 @@ namespace eShopWebApplication.Controllers
         }
 
 
+        [Authorize(Roles = "1")]
         [HttpGet("customers")]
         public IActionResult GetAllCustomer()
         {
@@ -50,6 +51,7 @@ namespace eShopWebApplication.Controllers
 
         }
 
+        [Authorize(Roles = "1,4")]
         [HttpGet("{id}")]         
         public IActionResult GetCustomerById(int id)
         {

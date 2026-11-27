@@ -25,7 +25,6 @@ namespace eShopWebApplication.Controllers
         }
 
 
-
         [HttpPost("passwordReset")]
         public void ResetPassword(LoginModel loginModel)
         {

@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+
 using Serilog;
 using SQLDataLayer.DataModel;
 using SQLDataLayer.Repository;
@@ -20,7 +22,7 @@ namespace eWebApplication
 
             //REad the configuration Keys
             var issuer = builder.Configuration["JwtToken:Issuer"];
-            var audience = builder.Configuration["Jwt:Audience"];               
+            var audience = builder.Configuration["Jwt:Audience"];
             var keyBytes = Convert.FromBase64String(builder.Configuration["JwtToken:Key"]!);
 
 
@@ -33,8 +35,8 @@ namespace eWebApplication
                     options.TokenValidationParameters =
                         new TokenValidationParameters
                         {
-                            ValidateIssuer = true,
-                            ValidateAudience = true,
+                            ValidateIssuer = false,
+                            ValidateAudience = false,
                             ValidateLifetime = true,
                             ValidateIssuerSigningKey = true,
 
@@ -88,7 +90,35 @@ namespace eWebApplication
             builder.Services.AddScoped<IAuthInterface, AuthService>();
 
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "My Web API",
+                    Version = "v1"
+                });
+
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "Enter your JWT access token."
+                });
+
+                options.AddSecurityRequirement(document =>
+                new OpenApiSecurityRequirement
+                {
+                        {
+                            new OpenApiSecuritySchemeReference("Bearer", document),
+                            new List<string>()
+                        }
+                });
+            });
+
 
 
             //user service
