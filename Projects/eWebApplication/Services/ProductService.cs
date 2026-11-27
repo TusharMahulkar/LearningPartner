@@ -1,4 +1,4 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
 using SQLDataLayer.Repository;
@@ -62,7 +62,7 @@ namespace eShopWebApplication.Services
             product.Price = model.Price;
             product.Description = model.Description;
 
-             return _productRepository.AddItem(product);
+             return _productRepository.AddItem(product).Result;
         }
 
     }

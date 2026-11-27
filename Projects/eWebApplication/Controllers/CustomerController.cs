@@ -1,51 +1,68 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using eShopWebApplication.Common;
+using eShopWebApplication.Filters;
 using eShopWebApplication.Models;
-using eShopWebApplication.Services;
 using eShopWebApplication.Services.IServiceInterface;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
 
 namespace eShopWebApplication.Controllers
 {
     [Route("api/[controller]")]
+
     [ApiController]
+    [ServiceFilter(typeof(ErrorHandlingFilter))]
+    [ServiceFilter(typeof(CustomActionFilter))]
     public class CustomerController : ControllerBase
     {
         private ICustomerService _customerService;
+        private ILogger<CustomerController> _customerLogger;
 
-        public CustomerController(ICustomerService CustomerService)
+        public CustomerController(ICustomerService CustomerService, ILogger<CustomerController> logger)
         {
             _customerService = CustomerService;
+            _customerLogger = logger;
         }
 
-        [HttpGet("all")]
+
+        [HttpGet("customers")]
         public IActionResult GetAllCustomer()
         {
+            _customerLogger.LogInformation("Start GetAllCustomer ");
+
             List<Customer> result = new List<Customer>();
-            try
-            {
-                result = _customerService.GetAllCustomers();
-                return Ok(result.apiSuccessResponse("Customer Fetch sucessully"));
-            }
-            catch (Exception ex)
-            {
-                result.apiErrorResponse("Error occured while fetching the customer", ex.ToString());
-                return BadRequest(result);
-            }
+
+            _customerLogger.LogWarning("Inside the Try Catch GetAllCustomer ");
+
+            result = _customerService.GetAllCustomers();
+
+            _customerLogger.LogWarning($"Result fetch successfully with count {result.Count()} ");
+
+            _customerLogger.LogInformation("End GetAllCustomer ");
+            return Ok(result.apiSuccessResponse("Customer Fetch sucessully"));
+
+            return BadRequest(result);
         }
 
 
-        [HttpGet("{id}")]
+        [NonAction]
+        public void calculateAge()
+        {
+
+        }
+
+        [HttpGet("{id}")]         
         public IActionResult GetCustomerById(int id)
         {
+            _customerLogger.LogInformation("Started GetCustomerById");
+
             List<Customer> result = new List<Customer>();
             try
             {
+                _customerLogger.LogWarning($"Calling method  GetCustomerById for customer id : {id}");
                 var data = _customerService.GetById(id);
                 if (data is not null)
                 {
-                    return Ok(data.apiSuccessResponse("Customer Found."));
+                    return Ok(data);
                 }
                 else
                 {
@@ -56,12 +73,14 @@ namespace eShopWebApplication.Controllers
             {
                 return BadRequest();
             }
+            finally
+            {
+                _customerLogger.LogInformation("End GetCustomerById");
+            }
         }
 
-
-
         [HttpPost("create")]
-        public void CreateCustomer(CustomerModel model)
+        public async void CreateCustomer(CustomerModel model)
         {
             _customerService.CreateCustomer(model);
         }

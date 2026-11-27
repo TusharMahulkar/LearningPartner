@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataLayer.DataModel;
+namespace SQLDataLayer.DataModel;
 
 [Index("CategoryName", Name = "UQ_Categories_CategoryName", IsUnique = true)]
 public partial class Category

@@ -1,0 +1,62 @@
+2026-11-19 20:32:04 [INF] Start GetAllCustomer 
+2026-11-19 20:32:04 [WRN] Inside the Try Catch GetAllCustomer 
+2026-11-19 20:32:04 [INF] Started Get AllCustomer 
+2026-11-19 20:32:04 [FTL] Exception occured during  GetAllCustomers() : System.Exception: Test Critical exception
+   at eShopWebApplication.Services.CustomerService.GetAllCustomers() in C:\TFS\LearningPartner\Projects\eWebApplication\Services\CustomerService.cs:line 30 
+2026-11-19 20:32:04 [WRN] Result fetch successfully with count 0 
+2026-11-19 20:32:04 [INF] End GetAllCustomer 
+2026-11-19 21:22:26 [INF] Start ExceptionMiddleware.
+2026-11-19 21:22:59 [INF] Start GetAllCustomer 
+2026-11-19 21:23:01 [WRN] Inside the Try Catch GetAllCustomer 
+2026-11-19 21:23:01 [INF] Started Get AllCustomer 
+2026-11-19 21:23:01 [FTL] Exception occured during  GetAllCustomers() : System.Exception: Test Critical exception
+   at eShopWebApplication.Services.CustomerService.GetAllCustomers() in C:\TFS\LearningPartner\Projects\eWebApplication\Services\CustomerService.cs:line 30 
+2026-11-19 21:23:02 [WRN] Result fetch successfully with count 0 
+2026-11-19 21:23:03 [INF] End GetAllCustomer 
+2026-11-19 21:23:37 [INF] End ExceptionMiddleware.
+2026-11-19 21:23:41 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: StatusCode cannot be set because the response has already started.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ThrowResponseAlreadyStartedException(String value)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.set_StatusCode(Int32 value)
+   at eShopWebApplication.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in C:\TFS\LearningPartner\Projects\eWebApplication\Middleware\ExceptionMiddleware.cs:line 28
+   at Microsoft.AspNetCore.Builder.UseMiddlewareExtensions.InterfaceMiddlewareBinder.<>c__DisplayClass2_0.<<CreateMiddleware>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-11-19 21:23:41 [WRN] The response has already started, the error page middleware will not be executed.
+2026-11-19 21:23:41 [ERR] Connection id "0HNQ6AK5A5S33", Request id "0HNQ6AK5A5S33:00000013": An unhandled exception was thrown by the application.
+System.InvalidOperationException: StatusCode cannot be set because the response has already started.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ThrowResponseAlreadyStartedException(String value)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.set_StatusCode(Int32 value)
+   at eShopWebApplication.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context, RequestDelegate next) in C:\TFS\LearningPartner\Projects\eWebApplication\Middleware\ExceptionMiddleware.cs:line 28
+   at Microsoft.AspNetCore.Builder.UseMiddlewareExtensions.InterfaceMiddlewareBinder.<>c__DisplayClass2_0.<<CreateMiddleware>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+   at Microsoft.WebTools.BrowserLink.Net.BrowserLinkMiddleware.InvokeAsync(HttpContext context)
+   at Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware.InvokeAsync(HttpContext context)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+2026-11-19 21:25:14 [INF] Start ExceptionMiddleware.
+2026-11-19 21:25:16 [INF] Started GetCustomerById
+2026-11-19 21:25:16 [WRN] Calling method  GetCustomerById for customer id : 6
+2026-11-19 21:25:18 [INF] End GetCustomerById
+2026-11-19 21:25:20 [INF] End ExceptionMiddleware.
+2026-11-19 21:25:43 [INF] Start ExceptionMiddleware.
+2026-11-19 21:25:51 [INF] Start GetAllCustomer 
+2026-11-19 21:25:52 [WRN] Inside the Try Catch GetAllCustomer 
+2026-11-19 21:25:56 [INF] Started Get AllCustomer 
+2026-11-19 21:26:01 [FTL] Exception occured during  GetAllCustomers() : System.Exception: Test Critical exception
+   at eShopWebApplication.Services.CustomerService.GetAllCustomers() in C:\TFS\LearningPartner\Projects\eWebApplication\Services\CustomerService.cs:line 30 
+2026-11-19 21:26:57 [INF] Start ExceptionMiddleware.
+2026-11-19 21:27:12 [INF] Start GetAllCustomer 
+2026-11-19 21:27:12 [WRN] Inside the Try Catch GetAllCustomer 
+2026-11-19 21:27:14 [INF] Started Get AllCustomer 
+2026-11-19 21:27:30 [FTL] Error occured and catch in Middleware.
+2026-11-19 21:27:31 [INF] End ExceptionMiddleware.

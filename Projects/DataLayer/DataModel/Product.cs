@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataLayer.DataModel;
+namespace SQLDataLayer.DataModel;
 
 [Index("CategoryId", Name = "IX_Products_CategoryId")]
 [Index("Sku", Name = "UQ_Products_SKU", IsUnique = true)]

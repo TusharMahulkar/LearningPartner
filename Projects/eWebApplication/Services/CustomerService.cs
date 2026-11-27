@@ -1,7 +1,9 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
+using Microsoft.Extensions.Logging;
 using SQLDataLayer.Repository;
+using System.Collections.Generic;
 using System.Reflection.Metadata.Ecma335;
 
 namespace eShopWebApplication.Services
@@ -10,17 +12,34 @@ namespace eShopWebApplication.Services
     {
         IRepository<Customer> _customerRepository;
 
-        public CustomerService(IRepository<Customer> customerRepository)
+        private ILogger<CustomerService> _CustomerServicelogger;
+
+        public CustomerService(IRepository<Customer> customerRepository, ILogger<CustomerService> logger)
         {
             _customerRepository = customerRepository;
+            _CustomerServicelogger = logger;
         }
 
         public List<Customer> GetAllCustomers()
         {
-            return _customerRepository.GetAll();                          
+            try
+            {
+                List<Customer> result = new List<Customer>();
+                _CustomerServicelogger.LogInformation("Started Get AllCustomer ");
+
+                //throw new Exception("Test Critical exception");
+                result = _customerRepository.GetAll();
+                _CustomerServicelogger.LogInformation("End Get AllCustomer ");
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
 
-        public void CreateCustomer(CustomerModel model)
+        public async Task CreateCustomer(CustomerModel model)
         {
             //Implement save logic
             Customer customer = new Customer();
@@ -29,20 +48,20 @@ namespace eShopWebApplication.Services
             customer.LastName = model.LastName;
             customer.Email = model.Email;
             customer.CreatedBy = 1;
-            customer.CreatedDate = System.DateTime.Now; 
+            customer.CreatedDate = System.DateTime.Now;
 
-            _customerRepository.AddItem(customer);
+            await _customerRepository.AddItem(customer);
         }
 
         public CustomerModel GetById(int id)
         {
             var customerData = _customerRepository.GetById(id);
 
-            if(customerData is not null)
+            if (customerData is not null)
             {
                 CustomerModel model = new CustomerModel();
 
-                model.CustomerId= customerData.CustomerId;
+                model.CustomerId = customerData.CustomerId;
                 model.FirstName = customerData.FirstName;
                 model.LastName = customerData.LastName;
                 model.Email = customerData.Email;

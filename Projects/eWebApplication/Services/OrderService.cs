@@ -1,4 +1,4 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
 using SQLDataLayer.Repository;
@@ -25,7 +25,7 @@ namespace eShopWebApplication.Services
             newOrder.OrderStatus ="Pending";
 
             var isOrderCreated = _orderRepository.AddItem(newOrder);
-            if(isOrderCreated)            
+            if(isOrderCreated.Result)            
             {
 
                 List<OrderItem> orderItems = new List<OrderItem>(); 

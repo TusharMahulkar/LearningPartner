@@ -1,0 +1,33 @@
+2026-11-25 21:07:22 [INF] Start ExceptionMiddleware.
+2026-11-25 21:07:55 [INF] CustomActionFilter - calling Executing action.
+2026-11-25 21:08:02 [INF] Started GetCustomerById
+2026-11-25 21:08:05 [WRN] Calling method  GetCustomerById for customer id : 6
+2026-11-25 21:08:13 [INF] End GetCustomerById
+2026-11-25 21:08:57 [INF] CustomActionFilter - calling Executed action.
+2026-11-25 21:09:00 [INF] End ExceptionMiddleware.
+2026-11-25 21:11:54 [INF] Start ExceptionMiddleware.
+2026-11-25 21:11:56 [INF] CustomActionFilter - calling Executing action.
+2026-11-25 21:11:57 [INF] CustomActionFilter - calling Executed action.
+2026-11-25 21:11:57 [INF] End ExceptionMiddleware.
+2026-11-25 21:20:03 [INF] Start ExceptionMiddleware.
+2026-11-25 21:20:05 [INF] CustomActionFilter - calling Executing action.
+2026-11-25 21:20:05 [INF] Started GetCustomerById
+2026-11-25 21:20:05 [WRN] Calling method  GetCustomerById for customer id : 5
+2026-11-25 21:20:06 [INF] End GetCustomerById
+2026-11-25 21:20:06 [INF] CustomActionFilter - calling Executed action.
+2026-11-25 21:20:06 [INF] End ExceptionMiddleware.
+2026-11-25 21:20:46 [INF] Start ExceptionMiddleware.
+2026-11-25 21:20:47 [INF] End ExceptionMiddleware.
+2026-11-25 21:23:46 [INF] Start ExceptionMiddleware.
+2026-11-25 21:23:48 [INF] CustomActionFilter - calling Executing action.
+2026-11-25 21:23:48 [INF] Started GetCustomerById
+2026-11-25 21:23:48 [WRN] Calling method  GetCustomerById for customer id : 4
+2026-11-25 21:23:50 [INF] End GetCustomerById
+2026-11-25 21:23:50 [INF] CustomActionFilter - calling Executed action.
+2026-11-25 21:23:50 [INF] End ExceptionMiddleware.
+2026-11-25 21:24:26 [INF] Start ExceptionMiddleware.
+2026-11-25 21:24:26 [INF] Start GetAllCustomer 
+2026-11-25 21:24:26 [WRN] Inside the Try Catch GetAllCustomer 
+2026-11-25 21:24:26 [INF] Started Get AllCustomer 
+2026-11-25 21:24:37 [FTL] Error occured and catch in Middleware.
+2026-11-25 21:24:37 [INF] End ExceptionMiddleware.

@@ -1,4 +1,4 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace eShopWebApplication.Models

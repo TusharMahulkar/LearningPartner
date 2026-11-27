@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataLayer.DataModel;
+namespace SQLDataLayer.DataModel;
 
 [Index("OrderId", Name = "IX_Payments_OrderId")]
 public partial class Payment

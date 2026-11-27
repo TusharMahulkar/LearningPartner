@@ -1,4 +1,4 @@
-﻿using DataLayer.DataModel;
+﻿using SQLDataLayer.DataModel;
 using eShopWebApplication.Models;
 
 namespace eShopWebApplication.Services.IServiceInterface
@@ -9,7 +9,7 @@ namespace eShopWebApplication.Services.IServiceInterface
 
         public CustomerModel GetById(int id);
 
-        public void CreateCustomer(CustomerModel model);
+        public Task CreateCustomer(CustomerModel model);
 
     }
 }
