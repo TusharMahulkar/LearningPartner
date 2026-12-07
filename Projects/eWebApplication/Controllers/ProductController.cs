@@ -2,6 +2,7 @@
 using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace eShopWebApplication.Controllers
 {
@@ -9,31 +10,64 @@ namespace eShopWebApplication.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
+       //Varaible Declaration
         private IProductService _productService;
-        public ProductController(IProductService productService)
+        private IMemoryCache _memoryCache;
+
+
+        //Constructor with Dependency Injection 
+        public ProductController(IProductService productService, IMemoryCache cache)
         {
             _productService = productService;
+            _memoryCache = cache;
         }
+
+
+        /// <summary>
+        ///  api/Product/products >>> Get All products 
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("products")]
+        public IActionResult GetAllProducts()
+        {
+            List<ProductModel> cacheProducts;
+            var isKeyFound = _memoryCache.TryGetValue("products", out cacheProducts);
+            if(!isKeyFound)
+            {
+                cacheProducts = _productService.GetAllProducts();                
+                _memoryCache.Set("products", cacheProducts);
+            }
+
+            return Ok(cacheProducts.apiSuccessResponse("Prouct data fetch successufully"));
+        }
+
+
+
+
+
+
+
+
+
+
 
 
 
         [HttpPost("Create")]
         public List<ProductModel> CreateProduct(ProductModel model)
-        {             
+        {
             return null;
         }
 
-        [HttpGet("all")]
-        public IActionResult GetAllProducts()
-        {
-             var result = _productService.GetAllProducts();
-            return Ok(result.apiSuccessResponse("Prouct data fetch successufully"));
-        }
+
+
+
+
 
 
         [HttpGet("productId")]
         public void GetById(int productId)
-        { 
+        {
             _productService.GetById(productId);
         }
 

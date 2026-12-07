@@ -2,6 +2,7 @@
 using eShopWebApplication.Services;
 using eShopWebApplication.Services.IServiceInterface;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace eShopWebApplication.Controllers
 {
@@ -10,9 +11,19 @@ namespace eShopWebApplication.Controllers
     public class OrderController : ControllerBase
     {
         private IOrderService _orderService;
-        public OrderController(IOrderService orderService)
+        private IMemoryCache _cache;
+        public OrderController(IOrderService orderService, IMemoryCache cache)
         {
             _orderService = orderService;
+            _cache = cache;
+        }
+
+
+        [HttpGet("CustomerProducts")]
+        public IActionResult GetCustomerProducts()
+        {
+            var productResult = _cache.TryGetValue("products", out List<ProductModel> cacheProducts);
+            return Ok(productResult);
         }
 
 
@@ -21,6 +32,9 @@ namespace eShopWebApplication.Controllers
         [HttpPost("Create")]
         public void CreateOrder(OrderModel orderData)
         {
+          
+
+
             _orderService.CreateOrder(orderData);
         }
     }

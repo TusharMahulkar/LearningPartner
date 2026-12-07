@@ -1,11 +1,12 @@
-﻿using SQLDataLayer.DataModel;
-using eShopWebApplication.Models;
+﻿using eShopWebApplication.Models;
 using eShopWebApplication.Services.IServiceInterface;
+using Microsoft.Extensions.Caching.Distributed;
+using SQLDataLayer.DataModel;
 using SQLDataLayer.Repository;
 
 namespace eShopWebApplication.Services
 {
-    public class ProductService : IProductService
+    public class ProductService : IProductService 
     {
         IRepository<Product> _productRepository;
         public ProductService(IRepository<Product> productRepository)

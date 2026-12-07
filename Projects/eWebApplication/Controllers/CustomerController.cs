@@ -23,8 +23,7 @@ namespace eShopWebApplication.Controllers
             _customerLogger = logger;
         }
 
-
-        [Authorize(Roles = "1")]
+        
         [HttpGet("customers")]
         public IActionResult GetAllCustomer()
         {
@@ -81,6 +80,7 @@ namespace eShopWebApplication.Controllers
             }
         }
 
+        [Authorize(Roles = "1")]
         [HttpPost("create")]
         public async void CreateCustomer(CustomerModel model)
         {

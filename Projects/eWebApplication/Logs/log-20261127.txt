@@ -91,3 +91,8 @@ System.InvalidOperationException: No service for type 'eShopWebApplication.Filte
 2026-11-27 21:49:33 [WRN] Calling method  GetCustomerById for customer id : 5
 2026-11-27 21:49:34 [INF] End GetCustomerById
 2026-11-27 21:49:34 [INF] CustomActionFilter - calling Executed action.
+2026-11-27 22:11:21 [INF] CustomActionFilter - calling Executing action.
+2026-11-27 22:11:21 [INF] Started GetCustomerById
+2026-11-27 22:11:21 [WRN] Calling method  GetCustomerById for customer id : 6
+2026-11-27 22:11:22 [INF] End GetCustomerById
+2026-11-27 22:11:22 [INF] CustomActionFilter - calling Executed action.

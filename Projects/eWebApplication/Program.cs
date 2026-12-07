@@ -1,11 +1,12 @@
 using eShopWebApplication.Filters;
-using eShopWebApplication.Middleware;
 using eShopWebApplication.Services;
 using eShopWebApplication.Services.IServiceInterface;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Caching.Hybrid;
+
 using Microsoft.OpenApi;
 
 using Serilog;
@@ -24,6 +25,9 @@ namespace eWebApplication
             var issuer = builder.Configuration["JwtToken:Issuer"];
             var audience = builder.Configuration["Jwt:Audience"];
             var keyBytes = Convert.FromBase64String(builder.Configuration["JwtToken:Key"]!);
+
+
+            builder.Services.AddMemoryCache();
 
 
             builder.Services
@@ -67,7 +71,7 @@ namespace eWebApplication
             //});
 
 
-            // Configure Serilog
+            /////// Configure Serilog
             builder.Host.UseSerilog((context, services, configuration) =>
             {
                 configuration
